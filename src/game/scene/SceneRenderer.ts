@@ -89,6 +89,8 @@ export class SceneRenderer implements Presenter {
   // world state
   private camX = 0;
   private camTarget = 0;
+  /** 0..1 fade for the explorer after she reappears on the start platform. */
+  private fadeIn = 1;
   private charX = 0;
   private charY = 0;
   private step = 0;
@@ -117,7 +119,7 @@ export class SceneRenderer implements Presenter {
     const anims: LoadedAnimation[] = await Promise.all(
       Object.values(manifest.animations).map(async (meta) => ({ meta, image: await loadImage(BASE + 'character/' + meta.image) })),
     );
-    this.explorer = new ExplorerAnimator(anims, { finalStage: STEPS, idleLoopsBeforeBreathing: 4 });
+    this.explorer = new ExplorerAnimator(anims, { finalStage: STEPS, idleVariation: false });
     this.explorer.play('IDLE');
 
     const layerImgs = await Promise.all(LAYERS.map((l) => loadImage(`${BASE}environment/layer_${l}.png`)));
@@ -248,7 +250,17 @@ export class SceneRenderer implements Presenter {
               this.explorer.resolveLeap('fail');
               audio.play('fail');
               this.vibrate([40, 60, 40]);
-              this.fall = { vy: 0.25, vx: 0.08, done: resolve };
+              this.fall = {
+                vy: 0.25,
+                vx: 0.08,
+                done: () => {
+                  // back to the starting platform, standing idle, ready for a new round
+                  this.placeAt(0, true);
+                  this.explorer.reset();
+                  this.fadeIn = 0;
+                  resolve();
+                },
+              };
             }
           },
         };
@@ -431,6 +443,8 @@ export class SceneRenderer implements Presenter {
 
     // explorer
     const st = this.explorer.state;
+    if (this.fadeIn < 1) this.fadeIn = Math.min(1, this.fadeIn + 0.04);
+    ctx.globalAlpha = this.fadeIn;
     if (st !== 'FALLING' && st !== 'JUMP' && st !== 'AIRBORNE') {
       ctx.fillStyle = 'rgba(0,0,0,0.25)';
       ctx.beginPath();
@@ -438,6 +452,7 @@ export class SceneRenderer implements Presenter {
       ctx.fill();
     }
     this.explorer.draw(ctx, this.charX - cam, this.charY, CHAR_SCALE);
+    ctx.globalAlpha = 1;
 
     // coins
     for (const c of this.coins) {
