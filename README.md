@@ -1,16 +1,17 @@
 # Temple Rush
 
-Character art, sprites and the animation controller for the Temple Rush explorer: the game's playable female treasure hunter.
+A Vite + React + TypeScript app. Character art, sprites and the animation controller for the Temple Rush explorer: the game's playable female treasure hunter.
 
 ## What's here
 
 | Path | Contents |
 | --- | --- |
-| `assets/sprites/explorer/` | Ten transparent sprite sheets (`explorer_<animation>.png`), one metadata file per sheet and `explorer_sprites.json` with all of them |
-| `assets/characters/explorer/references/` | Eight 1024 px references: front, three-quarter, side, back, jumping, landing, falling, victory |
-| `src/ExplorerAnimator.ts` | Sprite animation controller and game-flow state machine |
-| `tests/` | Animator tests (`npm test`) |
-| `demo/` | Playable preview page using the animator |
+| `public/assets/sprites/explorer/` | Ten transparent sprite sheets (`explorer_<animation>.png`), one metadata file per sheet and `explorer_sprites.json` with all of them |
+| `public/assets/characters/explorer/references/` | Eight 1024 px references: front, three-quarter, side, back, jumping, landing, falling, victory |
+| `src/game/ExplorerAnimator.ts` | Sprite animation controller and game-flow state machine (framework-free TypeScript) |
+| `src/game/useExplorer.ts` | React hook that loads the sheets and tracks the explorer's state |
+| `src/components/` | React UI: the playable stage, the sprite sheet gallery and the references |
+| `src/game/ExplorerAnimator.test.ts` | Animator tests (`npm test`) |
 | `tools/character/` | The Blender (bpy) scripts that build the 3D model and render every image |
 
 ## Sprite sheets
@@ -35,7 +36,7 @@ The sprites keep the character roughly in place: the game moves her along the le
 ## ExplorerAnimator
 
 ```ts
-import { ExplorerAnimator } from './src/ExplorerAnimator';
+import { ExplorerAnimator } from './game/ExplorerAnimator';
 
 const explorer = await ExplorerAnimator.load('/assets/sprites/explorer/');
 
@@ -63,13 +64,16 @@ explorer.reset();                     // back to IDLE for a new round
 - `flipX` mirrors her for leaps to the left.
 - `onStateChange` and `onAnimationEnd` callbacks let the game sync sound and UI.
 
-## Preview
+## Run it
 
 ```sh
 npm install
-npm run build
-python3 -m http.server   # then open http://localhost:8000/demo/
+npm run dev       # local dev server
+npm test          # animator tests
+npm run build     # type-check and build to dist/
 ```
+
+Vercel picks up `vercel.json` (Vite preset, output `dist`), so a push to `main` deploys without extra settings.
 
 ## Re-rendering the character
 
@@ -77,7 +81,7 @@ python3 -m http.server   # then open http://localhost:8000/demo/
 
 ```sh
 python tools/character/anims.py --out /tmp/explorer --samples 40         # sprite frames
-python tools/character/pack.py /tmp/explorer assets/sprites/explorer     # sheets + metadata
+python tools/character/pack.py /tmp/explorer public/assets/sprites/explorer     # sheets + metadata
 python tools/character/anims.py --out /tmp/explorer --refs --samples 64  # references
 ```
 

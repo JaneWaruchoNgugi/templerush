@@ -1,0 +1,29 @@
+:root{color-scheme:light dark;--bg:light-dark(#f4ecd8,#0d1f15);--ink:light-dark(#1d2a1f,#f1ead7);--card:light-dark(#fffaf0,#14301f);--line:light-dark(#dccfae,#28543a);--gold:#f2b53a;--muted:light-dark(#5b6457,#b6c2ad)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:'Lilita One',Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,50px);color:#fff;text-shadow:0 3px 0 #6b3a10,0 6px 18px rgba(0,0,0,.45)}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header.stage{background:#0d1f15;padding:18px 0 0}
+.stage .wrap{display:grid;gap:12px}
+.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:end;justify-content:space-between}
+.top p{margin:0;color:#e8dcc0;max-width:60ch}
+#game{display:block;width:100%;aspect-ratio:16/9;border-radius:14px;border:3px solid #6b4a1f;background:#264d33}
+.controls{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0 22px;align-items:center}
+button{font:800 16px Nunito,sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:0;cursor:pointer;color:#1d1405;background:var(--gold);box-shadow:0 3px 0 #a3701c}
+button.go{background:#3cc25a;color:#06200f;box-shadow:0 3px 0 #1f7a3e}
+button.bad{background:#e2583e;color:#fff;box-shadow:0 3px 0 #8f2b19}
+button.alt{background:#efe6d2;color:#1d1405;box-shadow:0 3px 0 #a8996f}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.status{color:#f2e7c9;font-weight:800;margin-left:auto}
+.status b{color:var(--gold)}
+section{padding:34px 0 30px}
+section .wrap>p{color:var(--muted);margin:0 0 16px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.refs{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;display:grid;gap:6px}
+.card canvas,.card img{width:100%;aspect-ratio:1;display:block;border-radius:10px;background:repeating-conic-gradient(light-dark(#ece3cc,#1b3b28) 0 25%,transparent 0 50%) 0 0/20px 20px}
+.card b{font-size:17px}
+.card small{color:var(--muted);font-size:13px}
