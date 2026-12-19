@@ -1,0 +1,18 @@
+{
+  "name": "landing",
+  "state": "LANDING",
+  "image": "explorer_landing.png",
+  "frameWidth": 512,
+  "frameHeight": 512,
+  "frameCount": 6,
+  "frameDuration": 60,
+  "loop": false,
+  "anchor": {
+    "x": 0.5,
+    "y": 0.9208
+  },
+  "anchorPixels": {
+    "x": 256,
+    "y": 471
+  }
+}

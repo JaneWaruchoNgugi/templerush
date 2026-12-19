@@ -1,0 +1,18 @@
+{
+  "name": "prepare_jump",
+  "state": "PREPARE_JUMP",
+  "image": "explorer_prepare_jump.png",
+  "frameWidth": 512,
+  "frameHeight": 512,
+  "frameCount": 6,
+  "frameDuration": 70,
+  "loop": false,
+  "anchor": {
+    "x": 0.5,
+    "y": 0.9208
+  },
+  "anchorPixels": {
+    "x": 256,
+    "y": 471
+  }
+}

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temple Rush explorer preview</title>
+<meta name="claude:search" content="Interactive preview of the Temple Rush explorer character: a female treasure hunter in an orange jacket leaping between jungle temple platforms. Buttons play the leap, landing, fall, cashout and victory animations through the sprite animator, followed by every sprite sheet looping and the eight character reference renders.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4ecd8,#0d1f15);--ink:light-dark(#1d2a1f,#f1ead7);--card:light-dark(#fffaf0,#14301f);--line:light-dark(#dccfae,#28543a);--gold:#f2b53a;--orange:#d2601a;--green:#1f7a3e;--muted:light-dark(#5b6457,#b6c2ad)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:'Lilita One',Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,50px);color:#fff;text-shadow:0 3px 0 #6b3a10,0 6px 18px rgba(0,0,0,.45)}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header.stage{background:#0d1f15;padding:18px 0 0}
+.stage .wrap{display:grid;gap:12px}
+.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:end;justify-content:space-between}
+.top p{margin:0;color:#e8dcc0;max-width:60ch}
+#game{display:block;width:100%;aspect-ratio:16/9;border-radius:14px;border:3px solid #6b4a1f;background:#264d33}
+.controls{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0 22px;align-items:center}
+button{font:800 16px Nunito,sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:0;cursor:pointer;color:#1d1405;background:var(--gold);box-shadow:0 3px 0 #a3701c}
+button.go{background:#3cc25a;color:#06200f;box-shadow:0 3px 0 #1f7a3e}
+button.bad{background:#e2583e;color:#fff;box-shadow:0 3px 0 #8f2b19}
+button.alt{background:#efe6d2;color:#1d1405;box-shadow:0 3px 0 #a8996f}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#status{color:#f2e7c9;font-weight:800;margin-left:auto}
+#status b{color:var(--gold)}
+section{padding:34px 0 8px}
+section>.wrap>p{color:var(--muted);margin:0 0 16px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;display:grid;gap:6px}
+.card canvas,.card img{width:100%;aspect-ratio:1;display:block;border-radius:10px;background:repeating-conic-gradient(light-dark(#ece3cc,#1b3b28) 0 25%,transparent 0 50%) 0 0/20px 20px}
+.card b{font-size:17px}
+.card small{color:var(--muted);font-size:13px}
+.refs{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="stage">
+  <div class="wrap">
+    <div class="top">
+      <h1>Temple Rush explorer</h1>
+      <p>Every state below is played by ExplorerAnimator from the transparent sprite sheets, drawn over the jungle scene.</p>
+    </div>
+    <canvas id="game" width="1280" height="720" aria-label="The explorer on a temple platform"></canvas>
+    <div class="controls">
+      <button class="go" id="b-win">Leap and land</button>
+      <button class="bad" id="b-fail">Leap and fall</button>
+      <button id="b-cash">Cash out</button>
+      <button class="alt" id="b-vic">Clear stage 15</button>
+      <button class="alt" id="b-reset">Reset</button>
+      <span id="status">State: <b id="st">loading</b></span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Ten sprite sheets, one character</h2>
+    <p>Each sheet is a single row of 512 × 512 frames on a transparent background, rendered from the same 3D model, camera and lights. Times are per frame.</p>
+    <div class="grid" id="sheets"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Character references</h2>
+    <p>Turnaround and key poses from the same model as the sprites.</p>
+    <div class="grid refs" id="refs"></div>
+  </div>
+</section>
+
+<footer><div class="wrap">Background scene: the team's own Temple Rush art. Character, sprites and animator are new for this build.</div></footer>
+
+<script type="module">
+{
+const SPRITES = '../assets/sprites/explorer/';
+const REFS = '../assets/characters/explorer/references/';
+const BG = 'bg.jpg';
+const { ExplorerAnimator } = await import('../dist/ExplorerAnimator.js');
+
+const $ = (id) => document.getElementById(id);
+const cv = $('game'), ctx = cv.getContext('2d');
+const bg = new Image(); bg.src = BG;
+const W = 1280, H = 720, SCALE = 0.62;
+const pads = [{ x: 250, y: 560 }, { x: 760, y: 520 }];
+let at = 0, pos = { ...pads[0] }, leapT = 0, fallV = 0, outcome = null, cleared = 0;
+
+let anim = null;
+anim = await ExplorerAnimator.load(SPRITES, { finalStage: 15 }, {
+  onStateChange: (to) => { $('st').textContent = to; if (anim) sync(); },
+});
+$('st').textContent = anim.state;
+
+function sync() {
+  const s = anim.state, calm = s === 'IDLE' || s === 'BREATHING';
+  $('b-win').disabled = $('b-fail').disabled = !calm || at === 1;
+  $('b-cash').disabled = !calm;
+  $('b-vic').disabled = !calm;
+}
+function leap(o) {
+  if (!anim.leap()) return;
+  outcome = o; leapT = 0; fallV = 0;
+  anim.resolveLeap(o === 'win' ? 'success' : 'fail');
+}
+$('b-win').onclick = () => leap('win');
+$('b-fail').onclick = () => leap('fail');
+$('b-cash').onclick = () => anim.cashout();
+$('b-vic').onclick = () => anim.completeStage(15);
+$('b-reset').onclick = () => { at = 0; pos = { ...pads[0] }; anim.reset(); sync(); };
+
+function platform(p) {
+  ctx.fillStyle = '#7a6a4c'; ctx.beginPath();
+  ctx.moveTo(p.x - 130, p.y); ctx.lineTo(p.x + 130, p.y); ctx.lineTo(p.x + 95, p.y + 70); ctx.lineTo(p.x + 30, p.y + 120);
+  ctx.lineTo(p.x - 40, p.y + 110); ctx.lineTo(p.x - 100, p.y + 70); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#5aa33a'; ctx.fillRect(p.x - 132, p.y - 8, 264, 14);
+  ctx.fillStyle = '#4a3b26'; ctx.fillRect(p.x - 130, p.y + 6, 260, 6);
+}
+function step(dt) {
+  const s = anim.state;
+  if (s === 'JUMP' || s === 'AIRBORNE' || s === 'LANDING' || s === 'FALLING') {
+    const from = pads[at], to = pads[1];
+    if (s !== 'FALLING') {
+      leapT = Math.min(1, leapT + dt / (outcome === 'win' ? 900 : 700));
+      const t = s === 'LANDING' ? 1 : leapT;
+      const tx = outcome === 'win' ? to.x : (from.x + to.x) / 2;
+      pos.x = from.x + (tx - from.x) * t;
+      pos.y = from.y + ((outcome === 'win' ? to.y : from.y) - from.y) * t - Math.sin(Math.PI * Math.min(t, 1)) * 190;
+      if (s === 'LANDING' && outcome === 'win') { pos = { ...to }; at = 1; }
+    } else {
+      fallV += dt * 0.0016; pos.y += fallV * dt; pos.x += dt * 0.05;
+      if (pos.y > H + 260) { at = 0; pos = { ...pads[0] }; anim.reset(); }
+    }
+  }
+}
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(50, now - last); last = now;
+  anim.update(dt); step(dt);
+  if (bg.complete && bg.naturalWidth) ctx.drawImage(bg, 0, 0, W, H); else { ctx.fillStyle = '#264d33'; ctx.fillRect(0, 0, W, H); }
+  pads.forEach(platform);
+  ctx.fillStyle = 'rgba(0,0,0,.28)';
+  if (anim.state !== 'FALLING' && anim.state !== 'JUMP' && anim.state !== 'AIRBORNE') { ctx.beginPath(); ctx.ellipse(pos.x, pos.y + 2, 60, 12, 0, 0, 7); ctx.fill(); }
+  anim.draw(ctx, pos.x, pos.y, SCALE);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+sync();
+
+// sheet gallery: one animator per sheet, each looping its own animation
+const manifest = await (await fetch(SPRITES + 'explorer_sprites.json')).json();
+const metas = Object.values(manifest.animations);
+$('sheets').innerHTML = metas.map((m) => `<div class="card"><canvas width="256" height="256" data-n="${m.name}"></canvas><b>${m.state}</b><small>${m.frameCount} frames · ${m.frameDuration} ms · ${m.loop ? 'loops' : 'one-shot'}</small></div>`).join('');
+const minis = metas.map((m) => {
+  const img = new Image(); img.src = SPRITES + m.image;
+  const c = document.querySelector(`canvas[data-n="${m.name}"]`);
+  return { m, img, g: c.getContext('2d') };
+});
+function miniLoop(now) {
+  for (const { m, img, g } of minis) {
+    const run = m.frameCount * m.frameDuration, hold = m.loop ? 0 : 500;
+    const t = now % (run + hold);
+    const f = Math.min(m.frameCount - 1, Math.floor(t / m.frameDuration));
+    g.clearRect(0, 0, 256, 256);
+    if (img.complete && img.naturalWidth) g.drawImage(img, f * m.frameWidth, 0, m.frameWidth, m.frameHeight, 0, 0, 256, 256);
+  }
+  requestAnimationFrame(miniLoop);
+}
+requestAnimationFrame(miniLoop);
+
+const refs = ['01_front', '02_three_quarter', '03_side', '04_back', '05_jumping', '06_landing', '07_falling', '08_victory'];
+const label = (r) => r.slice(3).replace('_', ' ').replace(/^./, (c) => c.toUpperCase());
+$('refs').innerHTML = refs.map((r) => `<div class="card"><img loading="lazy" src="${REFS + r}.png" alt="${label(r)} reference"><b>${label(r)}</b></div>`).join('');
+}
+</script>
+</body>
+</html>

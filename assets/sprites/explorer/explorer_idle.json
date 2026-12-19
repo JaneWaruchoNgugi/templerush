@@ -1,0 +1,18 @@
+{
+  "name": "idle",
+  "state": "IDLE",
+  "image": "explorer_idle.png",
+  "frameWidth": 512,
+  "frameHeight": 512,
+  "frameCount": 8,
+  "frameDuration": 125,
+  "loop": true,
+  "anchor": {
+    "x": 0.5,
+    "y": 0.9208
+  },
+  "anchorPixels": {
+    "x": 256,
+    "y": 471
+  }
+}

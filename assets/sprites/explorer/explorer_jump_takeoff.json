@@ -1,0 +1,18 @@
+{
+  "name": "jump_takeoff",
+  "state": "JUMP",
+  "image": "explorer_jump_takeoff.png",
+  "frameWidth": 512,
+  "frameHeight": 512,
+  "frameCount": 6,
+  "frameDuration": 55,
+  "loop": false,
+  "anchor": {
+    "x": 0.5,
+    "y": 0.9208
+  },
+  "anchorPixels": {
+    "x": 256,
+    "y": 471
+  }
+}
