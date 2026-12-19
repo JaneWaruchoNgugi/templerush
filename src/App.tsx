@@ -1,36 +1,42 @@
-import GameStage from './components/GameStage';
-import ReferenceGallery from './components/ReferenceGallery';
-import SpriteGallery from './components/SpriteGallery';
+import { lazy, Suspense, useCallback, useState } from 'react';
+import BottomNav, { type PanelName } from './components/BottomNav';
+import ControlBar from './components/ControlBar';
+import GameCanvas from './components/GameCanvas';
+import Header from './components/Header';
+import InfoPanels from './components/InfoPanels';
+import Modal from './components/Modal';
+import Toast from './components/Toast';
+import { audio } from './game/audio/AudioManager';
+
+const HistoryPanel = lazy(() => import('./components/panels/HistoryPanel'));
+const RulesPanel = lazy(() => import('./components/panels/RulesPanel'));
+const SettingsPanel = lazy(() => import('./components/panels/SettingsPanel'));
+
+const TITLES: Record<PanelName, string> = { history: 'History', rules: 'Rules', settings: 'Settings' };
 
 export default function App() {
+  const [panel, setPanel] = useState<PanelName | null>(null);
+  const open = useCallback((p: PanelName) => setPanel(p), []);
+  const openRules = useCallback(() => setPanel('rules'), []);
   return (
-    <>
-      <header className="stage">
-        <div className="wrap">
-          <div className="top">
-            <h1>Temple Rush</h1>
-            <p>The explorer, played by ExplorerAnimator from her transparent sprite sheets over the jungle scene.</p>
-          </div>
-          <GameStage />
-        </div>
-      </header>
-      <section>
-        <div className="wrap">
-          <h2>Ten sprite sheets, one character</h2>
-          <p>
-            Each sheet is a single row of 512 × 512 frames on a transparent background, rendered from the same 3D model,
-            camera and lights. Times are per frame.
-          </p>
-          <SpriteGallery />
-        </div>
-      </section>
-      <section>
-        <div className="wrap">
-          <h2>Character references</h2>
-          <p>Turnaround and key poses from the same model as the sprites.</p>
-          <ReferenceGallery />
-        </div>
-      </section>
-    </>
+    <div className="stage" onPointerDown={() => audio.unlock()}>
+      <main className="frame">
+        <GameCanvas />
+        <Header onInfo={openRules} />
+        <InfoPanels />
+        <Toast />
+        <ControlBar />
+        <BottomNav open={open} />
+      </main>
+      {panel && (
+        <Modal title={TITLES[panel]} onClose={() => setPanel(null)}>
+          <Suspense fallback={<p>Loading…</p>}>
+            {panel === 'history' && <HistoryPanel />}
+            {panel === 'rules' && <RulesPanel />}
+            {panel === 'settings' && <SettingsPanel />}
+          </Suspense>
+        </Modal>
+      )}
+    </div>
   );
 }

@@ -1,0 +1,145 @@
+{
+  "character": "Temple Rush explorer (sliced from 3D Adventurer Animation Sprite Sheet)",
+  "animations": {
+    "idle": {
+      "name": "idle",
+      "state": "IDLE",
+      "image": "explorer_idle.png",
+      "frameWidth": 136,
+      "frameHeight": 178,
+      "frameCount": 7,
+      "frameDuration": 130,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9663
+      }
+    },
+    "breathing": {
+      "name": "breathing",
+      "state": "BREATHING",
+      "image": "explorer_breathing.png",
+      "frameWidth": 136,
+      "frameHeight": 178,
+      "frameCount": 5,
+      "frameDuration": 170,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9663
+      }
+    },
+    "prepare_jump": {
+      "name": "prepare_jump",
+      "state": "PREPARE_JUMP",
+      "image": "explorer_prepare_jump.png",
+      "frameWidth": 136,
+      "frameHeight": 178,
+      "frameCount": 5,
+      "frameDuration": 80,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9663
+      }
+    },
+    "jump_takeoff": {
+      "name": "jump_takeoff",
+      "state": "JUMP",
+      "image": "explorer_jump_takeoff.png",
+      "frameWidth": 136,
+      "frameHeight": 178,
+      "frameCount": 6,
+      "frameDuration": 65,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9663
+      }
+    },
+    "airborne": {
+      "name": "airborne",
+      "state": "AIRBORNE",
+      "image": "explorer_airborne.png",
+      "frameWidth": 136,
+      "frameHeight": 178,
+      "frameCount": 7,
+      "frameDuration": 80,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9663
+      }
+    },
+    "landing": {
+      "name": "landing",
+      "state": "LANDING",
+      "image": "explorer_landing.png",
+      "frameWidth": 136,
+      "frameHeight": 178,
+      "frameCount": 5,
+      "frameDuration": 70,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9663
+      }
+    },
+    "success": {
+      "name": "success",
+      "state": "SUCCESS",
+      "image": "explorer_success.png",
+      "frameWidth": 136,
+      "frameHeight": 178,
+      "frameCount": 6,
+      "frameDuration": 100,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9663
+      }
+    },
+    "falling": {
+      "name": "falling",
+      "state": "FALLING",
+      "image": "explorer_falling.png",
+      "frameWidth": 136,
+      "frameHeight": 178,
+      "frameCount": 6,
+      "frameDuration": 90,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9663
+      }
+    },
+    "cashout_celebration": {
+      "name": "cashout_celebration",
+      "state": "CASHOUT_CELEBRATION",
+      "image": "explorer_cashout_celebration.png",
+      "frameWidth": 136,
+      "frameHeight": 178,
+      "frameCount": 9,
+      "frameDuration": 100,
+      "loop": false,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9663
+      }
+    },
+    "victory_celebration": {
+      "name": "victory_celebration",
+      "state": "VICTORY",
+      "image": "explorer_victory_celebration.png",
+      "frameWidth": 136,
+      "frameHeight": 178,
+      "frameCount": 11,
+      "frameDuration": 100,
+      "loop": true,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9663
+      }
+    }
+  }
+}

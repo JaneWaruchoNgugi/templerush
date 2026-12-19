@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { ExplorerAnimator, type ExplorerState, type LoadedAnimation, type SpriteManifest } from './ExplorerAnimator';
 
 const manifest = JSON.parse(
-  readFileSync(new URL('../../public/assets/sprites/explorer/explorer_sprites.json', import.meta.url), 'utf8'),
+  readFileSync(new URL('../../public/assets/game/character/explorer_sprites.json', import.meta.url), 'utf8'),
 ) as SpriteManifest;
 const anims: LoadedAnimation[] = Object.values(manifest.animations).map((meta) => ({ meta, image: {} as CanvasImageSource }));
 
@@ -118,14 +118,15 @@ describe('playback controls', () => {
 
   it('draw anchors the feet at (x, y)', () => {
     const { a } = make();
+    const meta = manifest.animations.idle;
     const calls: number[][] = [];
     const ctx = { drawImage: (...args: unknown[]) => calls.push(args.slice(1) as number[]) } as unknown as CanvasRenderingContext2D;
     a.draw(ctx, 100, 200, 0.5);
-    const [sx, , sw, , dx, dy, dw] = calls[0];
+    const [sx, , sw, , dx, dy, dw, dh] = calls[0];
     expect(sx).toBe(0);
-    expect(sw).toBe(512);
-    expect(dw).toBe(256);
-    expect(dx).toBe(100 - 0.5 * 256);
-    expect(dy).toBeCloseTo(200 - 0.9208 * 256);
+    expect(sw).toBe(meta.frameWidth);
+    expect(dw).toBe(meta.frameWidth * 0.5);
+    expect(dx).toBeCloseTo(100 - meta.anchor.x * dw);
+    expect(dy).toBeCloseTo(200 - meta.anchor.y * dh);
   });
 });

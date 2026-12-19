@@ -1,0 +1,178 @@
+{
+  "layer_mountains": {
+    "width": 1672,
+    "height": 213
+  },
+  "layer_floating_islands": {
+    "width": 1672,
+    "height": 180
+  },
+  "layer_temple_ruins": {
+    "width": 1672,
+    "height": 199
+  },
+  "layer_jungle_trees": {
+    "width": 1672,
+    "height": 210
+  },
+  "layer_ground_wall": {
+    "width": 1672,
+    "height": 139
+  },
+  "waterfall": {
+    "image": "waterfall.png",
+    "frameWidth": 256,
+    "frameHeight": 170,
+    "frameCount": 9,
+    "frameDuration": 90,
+    "loop": true
+  },
+  "bird": {
+    "image": "bird.png",
+    "frameWidth": 192,
+    "frameHeight": 170,
+    "frameCount": 12,
+    "frameDuration": 60,
+    "loop": true
+  },
+  "platforms": {
+    "plain_1": {
+      "image": "platforms/plain_1.png",
+      "width": 280,
+      "height": 218,
+      "surface": 0.128
+    },
+    "plain_2": {
+      "image": "platforms/plain_2.png",
+      "width": 286,
+      "height": 211,
+      "surface": 0.095
+    },
+    "rune_square": {
+      "image": "platforms/rune_square.png",
+      "width": 279,
+      "height": 214,
+      "surface": 0.093
+    },
+    "plain_3": {
+      "image": "platforms/plain_3.png",
+      "width": 278,
+      "height": 214,
+      "surface": 0.131
+    },
+    "plain_4": {
+      "image": "platforms/plain_4.png",
+      "width": 272,
+      "height": 219,
+      "surface": 0.091
+    },
+    "gold_rune": {
+      "image": "platforms/gold_rune.png",
+      "width": 287,
+      "height": 176,
+      "surface": 0.068
+    },
+    "torches": {
+      "image": "platforms/torches.png",
+      "width": 282,
+      "height": 265,
+      "surface": 0.332
+    },
+    "leafy": {
+      "image": "platforms/leafy.png",
+      "width": 265,
+      "height": 229,
+      "surface": 0.179
+    },
+    "crystal": {
+      "image": "platforms/crystal.png",
+      "width": 280,
+      "height": 245,
+      "surface": 0.261
+    },
+    "carved_face": {
+      "image": "platforms/carved_face.png",
+      "width": 271,
+      "height": 198,
+      "surface": 0.121
+    },
+    "treasure_chest": {
+      "image": "platforms/treasure_chest.png",
+      "width": 285,
+      "height": 256,
+      "surface": 0.309
+    },
+    "gold_circle": {
+      "image": "platforms/gold_circle.png",
+      "width": 275,
+      "height": 227,
+      "surface": 0.137
+    },
+    "crown": {
+      "image": "platforms/crown.png",
+      "width": 268,
+      "height": 235,
+      "surface": 0.234
+    },
+    "star": {
+      "image": "platforms/star.png",
+      "width": 273,
+      "height": 238,
+      "surface": 0.29
+    },
+    "finish_flag": {
+      "image": "platforms/finish_flag.png",
+      "width": 266,
+      "height": 308,
+      "surface": 0.354
+    },
+    "pillar_wall": {
+      "image": "platforms/pillar_wall.png",
+      "width": 223,
+      "height": 214,
+      "surface": 0.079
+    },
+    "slope": {
+      "image": "platforms/slope.png",
+      "width": 256,
+      "height": 178,
+      "surface": 0.258
+    },
+    "stairs": {
+      "image": "platforms/stairs.png",
+      "width": 257,
+      "height": 190,
+      "surface": 0.237
+    },
+    "small_float": {
+      "image": "platforms/small_float.png",
+      "width": 143,
+      "height": 139,
+      "surface": 0.072
+    },
+    "thin_pillar": {
+      "image": "platforms/thin_pillar.png",
+      "width": 89,
+      "height": 189,
+      "surface": 0.042
+    },
+    "rune_pillar": {
+      "image": "platforms/rune_pillar.png",
+      "width": 108,
+      "height": 215,
+      "surface": 0.009
+    },
+    "rune_block": {
+      "image": "platforms/rune_block.png",
+      "width": 214,
+      "height": 179,
+      "surface": 0.101
+    },
+    "small_block": {
+      "image": "platforms/small_block.png",
+      "width": 136,
+      "height": 170,
+      "surface": 0.076
+    }
+  }
+}
