@@ -6,6 +6,8 @@ The explorer stands on a floating temple platform. Pick a bet and press **LEAP**
 
 > **Demo only.** The balance is play money kept in the browser, and outcomes are drawn in the browser. A real-money version must get outcomes and wallet changes from a secure server and must never trust the client's balance or results. See *Going to production* below.
 
+A second game, [Flamingo Flight](flamingo-flight/README.md), is in `flamingo-flight/` and is served at `/flamingo-flight/`.
+
 ## Run it
 
 ```bash
